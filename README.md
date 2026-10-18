@@ -501,3 +501,6 @@ This diagram represents a target architecture, not the complete current implemen
 I developed a Spring Boot application integrated with Apache Kafka to understand event-driven architecture. I implemented a Kafka producer that publishes employee events as JSON and a consumer using Spring Kafka's @KafkaListener. I configured a topic with two partitions and used a consumer group to manage consumption. I also implemented manual acknowledgment, retry handling with DefaultErrorHandler, a Dead Letter Topic, and a separate DLT consumer to handle failed messages.
 
 As further reliability improvements, I would introduce consumer idempotency to handle duplicate delivery, a Transactional Outbox Pattern to address database-to-Kafka consistency, schema evolution for compatibility, and observability for monitoring failures and consumer lag.
+
+
+## fgfg
