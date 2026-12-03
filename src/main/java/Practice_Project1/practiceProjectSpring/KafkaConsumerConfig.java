@@ -29,6 +29,8 @@ public class KafkaConsumerConfig {
                                 )
                 );
 
+//        2000L = wait 2 seconds between retries.
+//        2L = retry 2 times after the initial failure.
         FixedBackOff backOff = new FixedBackOff(2000L, 2L);
 
         return new DefaultErrorHandler(recoverer, backOff);

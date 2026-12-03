@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class EmployeeEvent {
 
+    private String eventId;
     private int employeeId;
     private String name;
     private String department;

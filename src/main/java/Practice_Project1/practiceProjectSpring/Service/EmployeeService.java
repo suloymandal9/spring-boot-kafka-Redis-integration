@@ -9,13 +9,18 @@ import Practice_Project1.practiceProjectSpring.Exception.DepartmentNotFoundExcep
 import Practice_Project1.practiceProjectSpring.Exception.EmployeeNotFoundException;
 import Practice_Project1.practiceProjectSpring.Repository.DepartmentRepository;
 import Practice_Project1.practiceProjectSpring.Repository.EmployeeRepository;
+import org.springframework.cache.annotation.Cacheable;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+//import java.awt.print.Pageable;
 import java.time.LocalDateTime;
+import org.springframework.data.domain.Pageable;
 import java.util.List;
 //import java.util.stream.Collectors;
 
@@ -27,12 +32,19 @@ public class EmployeeService {
     private final DepartmentRepository departmentRepository;
 
 
+    @Cacheable(
+            value = "employeesByDepartment",
+            key = "#department_id"
+    )
     public List<EmployeeResponse> getEmployeeByDepartment(int department_id){
+
+        System.out.println("Fetching employees from MySQL");
 
             Department department = departmentRepository.findById(department_id)
                     .orElseThrow(() -> new DepartmentNotFoundException(
                             "department not found"
                     ));
+
 
 
             return department.getEmployeeList().stream()
@@ -72,6 +84,22 @@ public class EmployeeService {
 
         return "deleted";
     }
+
+
+    public Page<EmployeeResponse> getAllEmployees(Pageable pageable) {
+
+        Page<Employee> employeePage =
+                employeeRepository.findAll(pageable);
+
+        return employeePage
+                .map(e->new EmployeeResponse(
+                       e.getEmployee_id(),
+                       e.getName(),
+                       e.getSalary(),
+                       e.getDepartment().getName()
+                ));
+    }
 }
+
 
 
